@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slideshow Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #1a1a1a;
+            color: white;
+        }
+        .test-button {
+            background: #ff4500;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px;
+            font-size: 16px;
+        }
+        .test-button:hover {
+            background: #ff6500;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎬 Slideshow Test Page</h1>
+    
+    <div class="test-section">
+        <h2>Test Video Playback</h2>
+        <p>Click the button below to test the slideshow with sample video URLs:</p>
+        <button class="test-button" onclick="testVideoSlideshow()">Test Video Slideshow</button>
+    </div>
+    
+    <div class="test-section">
+        <h2>Test Image Display</h2>
+        <p>Click the button below to test the slideshow with sample images:</p>
+        <button class="test-button" onclick="testImageSlideshow()">Test Image Slideshow</button>
+    </div>
+    
+    <div class="test-section">
+        <h2>Test Mixed Media</h2>
+        <p>Click the button below to test the slideshow with mixed content:</p>
+        <button class="test-button" onclick="testMixedSlideshow()">Test Mixed Slideshow</button>
+    </div>
+    
+    <div class="test-section">
+        <h2>Test Controls</h2>
+        <p>When slideshow is open, test these controls:</p>
+        <ul>
+            <li><strong>Close:</strong> Click X button, press Escape, or click outside</li>
+            <li><strong>Navigate:</strong> Use arrow keys or navigation buttons</li>
+            <li><strong>Play/Pause:</strong> Press spacebar or click play button</li>
+        </ul>
+    </div>
+    
+    <div class="test-section">
+        <h2>Expected Behavior</h2>
+        <ul>
+            <li>✅ Videos should autoplay (muted initially)</li>
+            <li>✅ Loading indicators should appear</li>
+            <li>✅ Failed videos should fall back to images</li>
+            <li>✅ Close button should work immediately</li>
+            <li>✅ Navigation should be smooth</li>
+            <li>✅ Error messages should be helpful</li>
+        </ul>
+    </div>
+
+    <script>
+        // Sample test data
+        const sampleVideos = [
+            {
+                url: 'https://v.redd.it/sample123',
+                filename: 'reddit_video_1.mp4',
+                type: 'video',
+                postUrl: 'https://reddit.com/r/test/comments/123',
+                title: 'Sample Reddit Video'
+            },
+            {
+                url: 'https://preview.redd.it/sample.gif',
+                filename: 'preview_video.gif',
+                type: 'video',
+                postUrl: 'https://reddit.com/r/test/comments/124',
+                title: 'Preview Video'
+            },
+            {
+                url: 'https://i.imgur.com/sample.gifv',
+                filename: 'imgur_video.gifv',
+                type: 'video',
+                postUrl: 'https://reddit.com/r/test/comments/125',
+                title: 'Imgur Video'
+            }
+        ];
+
+        const sampleImages = [
+            {
+                url: 'https://i.redd.it/sample1.jpg',
+                filename: 'reddit_image_1.jpg',
+                type: 'image',
+                postUrl: 'https://reddit.com/r/test/comments/126',
+                title: 'Sample Reddit Image'
+            },
+            {
+                url: 'https://i.imgur.com/sample2.png',
+                filename: 'imgur_image.png',
+                type: 'image',
+                postUrl: 'https://reddit.com/r/test/comments/127',
+                title: 'Imgur Image'
+            }
+        ];
+
+        const mixedMedia = [...sampleVideos, ...sampleImages];
+
+        function testVideoSlideshow() {
+            if (window.redditDownloader && window.redditDownloader.openSlideshow) {
+                window.redditDownloader.openSlideshow(sampleVideos, 0);
+            } else {
+                alert('Reddit Media Downloader not found. Please open this test from the main application.');
+            }
+        }
+
+        function testImageSlideshow() {
+            if (window.redditDownloader && window.redditDownloader.openSlideshow) {
+                window.redditDownloader.openSlideshow(sampleImages, 0);
+            } else {
+                alert('Reddit Media Downloader not found. Please open this test from the main application.');
+            }
+        }
+
+        function testMixedSlideshow() {
+            if (window.redditDownloader && window.redditDownloader.openSlideshow) {
+                window.redditDownloader.openSlideshow(mixedMedia, 0);
+            } else {
+                alert('Reddit Media Downloader not found. Please open this test from the main application.');
+            }
+        }
+
+        // Auto-detect if we're in the main application
+        window.addEventListener('load', () => {
+            if (window.redditDownloader) {
+                document.body.style.background = '#0a0a0a';
+                const status = document.createElement('div');
+                status.innerHTML = '<p style="color: #4CAF50; font-weight: bold;">✅ Reddit Media Downloader detected! Tests are ready.</p>';
+                document.body.insertBefore(status, document.body.firstChild);
+            } else {
+                const status = document.createElement('div');
+                status.innerHTML = '<p style="color: #ff9800; font-weight: bold;">⚠️ Open this test page from within the Reddit Media Downloader application.</p>';
+                document.body.insertBefore(status, document.body.firstChild);
+            }
+        });
+    </script>
+</body>
+</html>

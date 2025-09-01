@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reddit Media Downloader</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <div class="theme-toggle" id="themeToggle" title="Toggle theme">
+        <span class="theme-icon">🌙</span>
+    </div>
+
+    <!-- Settings Panel -->
+    <div class="settings-panel" id="settingsPanel">
+        <div class="settings-header">
+            <h3>Settings</h3>
+            <button class="settings-close" id="settingsClose">×</button>
+        </div>
+        <div class="settings-content">
+            <div class="setting-group">
+                <label>Theme</label>
+                <select id="themeSelect">
+                    <option value="auto">Auto</option>
+                    <option value="light">Light</option>
+                    <option value="dark">Dark</option>
+                </select>
+            </div>
+            <div class="setting-group">
+                <label>Download Naming Pattern</label>
+                <input type="text" id="namingPattern" placeholder="{username}_{title}_{index}" />
+            </div>
+            <div class="setting-group">
+                <label>Slideshow Speed (seconds)</label>
+                <input type="range" id="slideshowSpeed" min="1" max="10" value="3" />
+                <span id="speedValue">3s</span>
+            </div>
+            <div class="setting-group">
+                <label>Auto-download</label>
+                <input type="checkbox" id="autoDownload" />
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Header with controls -->
+        <div class="header-section">
+            <h1>Reddit Media Downloader</h1>
+            <div class="header-controls">
+                <button class="icon-btn" id="settingsBtn" title="Settings">⚙️</button>
+                <button class="icon-btn" id="favoritesBtn" title="Favorites">⭐</button>
+                <button class="icon-btn" id="historyBtn" title="History">📜</button>
+               <!--tton class="icon-btn" id="debugBtn" title="Debug Info">🐛</button>-->
+                <!--ton class="icon-btn" id="testVideoBtn" title="Test Video System">🎥</button>-->
+                <!--ton class="icon-btn" id="testRedgifsBtn" title="Test Redgifs Processing">🔴</button>-->
+                <!--ton class="icon-btn" id="testAccessBtn" title="Test URL Accessibility">🔗</button>-->
+              <!--<button class="icon-btn" id="testRedditBtn" title="Test Reddit Video Variants">📺</button>-->
+                <button class="icon-btn" id="cdnStatsBtn" title="CDN Efficiency Statistics">📊</button>
+            </div>
+        </div>
+
+        <div class="input-section">
+            <div class="search-options">
+                <div class="search-type">
+                    <label>
+                        <input type="radio" name="searchType" value="subreddit" checked>
+                        Subreddit
+                    </label>
+                    <label>
+                        <input type="radio" name="searchType" value="user" >
+                        User
+                    </label>
+                    <label>
+                        <input type="radio" name="searchType" value="keyword">
+                        Keyword Search
+                    </label>
+                    <label>
+                        <input type="radio" name="searchType" value="direct">
+                        Direct Download
+                    </label>
+                </div>
+                <input type="text" id="subreddit" placeholder="Enter subreddit name" required>
+                <input type="text" id="username" placeholder="Enter Reddit username" style="display: none;">
+               <input type="text" id="keyword" placeholder="Enter search keywords" style="display: none;">
+                <input type="text" id="direct" placeholder="Enter media URL" style="display: none;">
+            </div>
+            <div class="options">
+                <input type="number" id="limit" placeholder="Number of posts (optional)" min="1">
+                <button id="downloadBtn">Start Download</button>
+            </div>
+        </div>
+        <div class="progress-section">
+            <div class="progress-bar">
+                <div class="progress" id="progressBar"></div>
+            </div>
+            <div id="status">Ready to download</div>
+        </div>
+
+        <!-- Content Organization Panel -->
+        <div class="content-controls">
+            <div class="search-filter">
+                <input type="text" id="contentSearch" placeholder="Search downloaded content..." />
+                <button id="searchBtn">🔍</button>
+            </div>
+            <div class="filter-controls">
+                <select id="typeFilter">
+                    <option value="all">All Types</option>
+                    <option value="image">Images</option>
+                    <option value="video">Videos</option>
+                </select>
+                <select id="sortBy">
+                    <option value="date">Date</option>
+                    <option value="size">Size</option>
+                    <option value="name">Name</option>
+                    <option value="source">Source</option>
+                </select>
+                <button id="viewModeToggle" class="icon-btn" title="Toggle view mode">📋</button>
+            </div>
+            <div class="content-type-filters">
+                <button id="allContentBtn" class="filter-btn active" data-type="all">All Content</button>
+                <button id="videosOnlyBtn" class="filter-btn" data-type="video">Videos Only</button>
+                <button id="gifsOnlyBtn" class="filter-btn" data-type="gif">GIFs Only</button>
+            </div>
+        </div>
+
+        <div class="download-list" id="downloadList">
+            <!-- Download items will be added here -->
+        </div>
+    </div>
+
+    <!-- Enhanced Slideshow Modal -->
+    <div id="slideshowModal" class="slideshow-modal">
+        <div class="slideshow-content">
+            <div class="slideshow-header">
+                <div class="slideshow-info">
+                    <span id="slideCounter">1 / 1</span>
+                    <button id="bookmarkBtn" class="icon-btn" title="Bookmark">🔖</button>
+                    <button id="shareBtn" class="icon-btn" title="Share">📤</button>
+                </div>
+                <div class="slideshow-controls">
+                    <button id="sourceBtn" class="icon-btn" title="View Original Post">🔗</button>
+                    <button id="pipBtn" class="icon-btn" title="Picture-in-Picture">📺</button>
+                    <button id="fullscreenBtn" class="icon-btn" title="Fullscreen">⛶</button>
+                    <button id="slideshowClose" class="icon-btn" title="Close">×</button>
+                </div>
+
+                <!-- Content Type Filter Indicators in Slideshow -->
+                <div class="slideshow-filters">
+                    <div class="filter-indicator">
+                        <span class="filter-label">Filter:</span>
+                        <button id="slideshowAllBtn" class="slideshow-filter-btn active" data-type="all" title="All Content">All</button>
+                        <button id="slideshowVideoBtn" class="slideshow-filter-btn" data-type="video" title="Videos Only">🎥</button>
+                        <button id="slideshowGifBtn" class="slideshow-filter-btn" data-type="gif" title="GIFs Only">🎞️</button>
+                    </div>
+                    <div class="filter-count">
+                        <span id="slideshowFilterCount">0 items</span>
+                    </div>
+                </div>
+            </div>
+            <div class="slideshow-body">
+                <button class="nav-btn nav-prev" id="prevBtn">‹</button>
+                <div id="videoContainer" class="video-container">
+                    <!-- Media content will be loaded here -->
+                </div>
+                <button class="nav-btn nav-next" id="nextBtn">›</button>
+            </div>
+            <div class="slideshow-footer">
+                <div class="media-controls">
+                    <button id="playPauseBtn" class="icon-btn">⏸️</button>
+                    <button id="zoomInBtn" class="icon-btn" title="Zoom In">🔍+</button>
+                    <button id="zoomOutBtn" class="icon-btn" title="Zoom Out">🔍-</button>
+                    <button id="resetZoomBtn" class="icon-btn" title="Reset Zoom">🔄</button>
+                </div>
+                <div class="slideshow-progress">
+                    <input type="range" id="slideshowProgressBar" min="0" max="100" value="0" />
+                </div>
+                <div class="speed-controls">
+                    <label>Speed:</label>
+                    <button class="speed-btn" data-speed="0.5">0.5x</button>
+                    <button class="speed-btn active" data-speed="1">1x</button>
+                    <button class="speed-btn" data-speed="1.5">1.5x</button>
+                    <button class="speed-btn" data-speed="2">2x</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Favorites Modal -->
+    <div id="favoritesModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Favorites</h3>
+                <button class="modal-close">×</button>
+            </div>
+            <div class="modal-body" id="favoritesContent">
+                <!-- Favorites will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- History Modal -->
+    <div id="historyModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Download History</h3>
+                <button class="modal-close">×</button>
+            </div>
+            <div class="modal-body" id="historyContent">
+                <!-- History will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Context Menu -->
+    <div id="contextMenu" class="context-menu">
+        <div class="context-item" data-action="favorite">Add to Favorites</div>
+        <div class="context-item" data-action="tag">Add Tag</div>
+        <div class="context-item" data-action="download">Download</div>
+        <div class="context-item" data-action="share">Share</div>
+        <div class="context-item" data-action="delete">Remove</div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
